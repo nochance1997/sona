@@ -1,0 +1,408 @@
+:root {
+    --orange: #ff9900;
+    --gray: #58595b;
+    --light: #c5c5c5;
+    --link: #4720b7;
+    --green: #0c4426;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    border-top: 3px solid #f6e1da;
+}
+
+body {
+    margin: 0;
+    font-family: "Mulish", "Avenir", "Avenir Next", system-ui, sans-serif;
+    font-size: 15px;
+    color: var(--gray);
+    background: #fff;
+    line-height: 1.7;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
+}
+
+.sr {
+    position: absolute;
+    left: -9999px;
+}
+
+h1, h2, h3 {
+    font-weight: 400;
+    line-height: 1.25;
+    margin: 0;
+}
+
+/* ==========================================================================
+   HEADER (לוגו וסרגל ניווט)
+   ========================================================================== */
+
+.top {
+    display: flex;
+    flex-direction: column; 
+    background: #fff;
+    padding: 0; 
+}
+
+.logo {
+    order: -1; 
+    display: block;
+    width: 100%;
+    padding-left: calc(max(15px, 50vw - 480px));
+    padding-right: calc(max(15px, 50vw - 480px));
+    margin: 1.5rem 0; 
+    border-bottom: none; 
+    text-align: center; 
+}
+
+.logo img {
+    display: block;
+    width: 64%; 
+    max-width: 650px; 
+    height: auto;
+    margin: 0 auto; 
+}
+
+/* סרגל הניווט */
+.top nav {
+    order: 2; 
+    background-color: var(--orange); 
+    min-height: 48px; 
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+    gap: 2.5rem; 
+    padding-left: calc(max(15px, 50vw - 480px));
+    padding-right: calc(max(15px, 50vw - 480px));
+}
+
+.top nav a {
+    text-decoration: none;
+    color: #FFFFFF; 
+    font-size: 20px; 
+    font-weight: bold; 
+    padding: 0.4rem 0.2rem;
+    border-bottom: 3px solid transparent; 
+    margin: 0;
+    transition: 0.2s ease;
+}
+
+.top nav a[aria-current], 
+.top nav a:hover {
+    color: #FFFFFF;
+    border-bottom-color: var(--link); 
+}
+
+
+/* ==========================================================================
+   3. כותרות ראשיות בכל העמודים (אחידות ויישור לשמאל)
+   ========================================================================== */
+
+.projects h1, 
+.band.dark h1, 
+.evtitle h1, 
+.conftitle h1 {
+    max-width: 960px;
+    margin: 0 auto;
+    text-align: left; 
+    padding-left: 15px; 
+    padding-right: 15px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+/* ==========================================================================
+   HOME PAGE
+   ========================================================================== */
+.intro { background: #fafafa; padding: .6rem 1rem .6rem; }
+.intro > * { max-width: 900px; margin-left: auto; margin-right: auto; }
+.intro h1 { text-align: center; font-size: 22px; font-weight: 700; border-top: 1px solid var(--gray); padding-top: .7rem; color: var(--gray); } 
+.pron { text-align: center; font-size: 12px; color: #000; margin: .5rem auto .2rem !important; border-bottom: 1px solid var(--gray); padding-bottom: .6rem; }
+.about { display: flex; gap: 2rem; align-items: center; max-width: 900px; margin: .6rem auto 1rem; padding: 0 1.25rem; text-align: justify; line-height: 2.05; letter-spacing: .035em; }
+.about p { margin: 0; }
+.about strong { font-weight: 700; }
+.about img { width: 200px; flex: none; }
+.mission { background: var(--orange); margin: 0 14px; }
+.mission h2 { text-align: center; color: var(--gray); font-size: 15px; font-weight: 600; letter-spacing: .04em; padding: 1.1rem 0; margin: 0; border-bottom: 3px solid var(--gray); }
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--gray); padding: 2px 0 0; }
+.cols article { padding: 1.8rem 1.3rem 2.5rem; min-height: clamp(300px, 50vw, 520px); }
+.cols .gray { background: var(--gray); color: var(--orange); }
+.cols .orange { background: var(--orange); color: var(--gray); }
+.cols svg { display: block; width: 62px; height: 42px; margin: 0 auto 1rem; }
+.cols h3 { font-size: 15px; font-weight: 700; text-align: center; line-height: 1.9; letter-spacing: .02em; min-height: 3.8em; display: flex; align-items: center; justify-content: center; }
+.cols p { font-size: 14px; line-height: 2; letter-spacing: .03em; margin: .8rem 0 0; }
+.stay { background: var(--orange); text-align: center; padding: 1rem 1rem 1.6rem; margin: 0 14px; border-top: 3px solid var(--gray); }
+.stay > p { margin: 0 0 .8rem; font-weight: 600; font-size: 15px; letter-spacing: .02em; }
+.tw { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #000; vertical-align: middle; margin-left: .4rem; }
+.subscribe { background: var(--gray); color: #f0a24a; max-width: 390px; margin: 0 auto; padding: .7rem .9rem 1.3rem; text-align: left; }
+.subscribe h2 { margin: 0 0 .6rem; font-size: 20px; font-weight: 700; }
+.subscribe .row { display: flex; }
+.subscribe input { flex: 1; min-width: 0; padding: .55rem .8rem; border: 0; background: #c6831f; font: inherit; font-size: 11px; color: #1f5a35; }
+.subscribe input::placeholder { color: #1f5a35; opacity: .9; }
+.subscribe button { background: #2e5e3f; color: var(--orange); border: 1px solid var(--orange); padding: 0 1.1rem; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.subscribe button:hover { background: #244a32; }
+
+
+/* ==========================================================================
+   4. PROJECTS PAGE & CARDS
+   ========================================================================== */
+
+.band { display: none; }
+.band.dark { display: block; background: var(--gray); height: auto; padding: .3rem 0; }
+
+.projects { background: var(--gray); padding: .8rem 1.5rem 3rem; }
+.projects h1, .projects ul { max-width: 960px; margin-left: auto; margin-right: auto; }
+/* הסרתי מכאן את ההגדרה font-family: Courier */
+.projects h1 { color: var(--orange); font-size: 46px; font-weight: 700; margin-bottom: .9rem; letter-spacing: .01em; } 
+.projects ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+
+.card {
+    background: #fff;
+    padding: 1rem 0; 
+    text-align: center;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between; 
+}
+
+.card:nth-child(n) { aspect-ratio: .68; }
+
+.disc {
+    width: 100%;
+    max-width: 230px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #fff;
+    margin-top: .3rem;
+}
+
+.disc img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.ph {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(45deg, #eee, #eee 8px, #e2e2e2 8px, #e2e2e2 16px);
+}
+
+/* הסרתי מכאן את ההגדרה font-family: Courier */
+.card h3 {
+    font-size: 19px; 
+    color: #333333; 
+    width: 88%; 
+    padding: 0 15px; 
+    text-align: center; 
+    margin: 0;
+    margin-bottom: 1rem; 
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+
+/* ==========================================================================
+   MEMBERS
+   ========================================================================== */
+.announce { background: var(--orange); text-align: center; font-size: 15px; padding: .3rem 1rem; color: var(--gray); font-weight: 600; text-decoration: underline; letter-spacing: .03em; }
+.members { background: var(--light); padding-bottom: 3rem; }
+.members h1 { 
+    background: var(--gray); 
+    color: var(--orange); 
+    padding: .35rem calc(max(15px, 50vw - 480px)); 
+    font-size: 26px; 
+    font-weight: 700; 
+    margin-bottom: 1.5rem; 
+    text-align: left;
+    width: 100%;
+    box-sizing: border-box;
+}
+.members ul { list-style: none; margin: 0 auto; padding: 2rem .2rem 0; max-width: 1000px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem 1rem; }
+.members li { padding: 0 .3rem; }
+
+.members img { 
+    width: 80%; 
+    aspect-ratio: 1; 
+    border-radius: 50%; 
+    object-fit: cover; 
+    object-position: 50% 50%; 
+    background: #fff; 
+    display: block; 
+    margin: 0 auto 1.4rem auto; 
+}
+
+.members h3 { font-size: 17px; font-weight: 600; color: var(--gray); margin: 0 0 .4rem; line-height: 1.7; }
+.members h3 u, .members h3 { text-decoration: underline; text-decoration-color: var(--gray); }
+.members p { color: #333; font-size: 13.2px; line-height: 1.9; letter-spacing: .06em; margin: 0; }
+
+/* ==========================================================================
+   EVENTS
+   ========================================================================== */
+.eventspage .top { padding-bottom: 0; }
+.events { max-width: 900px; margin: .9rem auto 3rem; padding: 0 1.8rem; font-family: "Playfair Display", Georgia, serif; }
+.ev { display: table; margin-bottom: 1.1rem; background: var(--orange); color: #3f5a12; border: 1.5px solid var(--green); padding: .4rem .5rem .4rem .45rem; font-size: 13px; font-weight: 700; letter-spacing: .02em; line-height: 1.4; text-decoration: none; max-width: 100%; }
+a.ev:hover { background: #ffad33; color: #1f3a08; }
+.ev i { font-style: normal; color: #fff; font-family: Arial, sans-serif; margin-left: .35rem; }
+.ev.plain { cursor: default; }
+
+/* EVENT DETAIL */
+.evtitle { background: var(--orange); padding: 1.1rem 0; }
+.evtitle h1 { font-size: 26px; font-weight: 300; color: var(--gray); line-height: 1.3; }
+.evhead { background: var(--gray); padding: 2rem 1.5rem; }
+.evwrap { max-width: 1000px; margin: 0 auto; display: flex; align-items: flex-start; gap: 2rem; flex-wrap: wrap; }
+.evphoto { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; flex: none; }
+.evinfo { flex: 1; min-width: 240px; padding-top: .3rem; }
+.evtag { display: inline-block; background: var(--orange); color: #222; font-size: 12px; font-weight: 700; padding: .15rem 1.6rem .15rem .6rem; margin-bottom: .9rem; min-width: 130px; white-space: nowrap; }
+.evnote { display: block; color: #fff; font-weight: 700; font-size: 12px; margin: -.4rem 0 .7rem; }
+.evname { font-size: 26px; font-weight: 400; color: var(--orange); text-decoration: underline; margin: 0 0 1rem; }
+.evaff { color: var(--orange); font-weight: 700; font-size: 15px; margin: 0; max-width: 300px; line-height: 1.4; }
+.evbox { background: var(--orange); width: 210px; padding: 1rem 1rem 1.2rem; flex: none; color: var(--gray); font-size: 13px; }
+.evdate { display: flex; gap: .7rem; align-items: flex-start; }
+.evdate div { display: flex; flex-direction: column; line-height: 1.5; }
+.evdate b { font-size: 15px; }
+.evbox hr { border: 0; border-top: 1px solid var(--gray); margin: .7rem 0 1.4rem 2.2rem; }
+.evloc { display: flex; gap: .7rem; align-items: center; }
+.evtext { background: var(--orange); padding: 1.2rem 1.5rem 3rem; }
+.evwrap2 { max-width: 1000px; margin: 0 auto; font-size: 13.5px; line-height: 1.85; letter-spacing: .02em; color: #2b2b2b; text-align: justify; }
+.evwrap2 p { margin: 0 0 1rem; }
+.evwrap2 h2 { font-size: 22px; font-weight: 700; color: var(--gray); margin: 1.6rem 0 .8rem; text-align: left; }
+.eventdetail .top { background: #fff; }
+
+/* ==========================================================================
+   CONTACT
+   ========================================================================== */
+.contactpage { background: var(--orange); }
+.contactpage .top { background: #fff; }
+.social, .cform, .getting { max-width: 900px; margin: 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+.social { padding-top: 1.3rem; }
+.social p { margin: 0; font-size: 28px; font-weight: 300; color: var(--gray); display: flex; align-items: center; gap: 1.7rem; }
+.social .tw { margin: 0; width: 30px; height: 30px; }
+.social .tw svg { width: 20px; height: 20px; }
+.cform { margin-top: 1.6rem; }
+.cform .subscribe { background: #fff; color: var(--gray); margin: 1.8rem 0 0; max-width: 385px; padding: .2rem 0 2.2rem 0; border: 0; }
+.cform .subscribe h2 { font-size: 28px; font-weight: 400; margin: 0 0 .6rem; }
+.cform .subscribe input { background: #fff; border: 1px solid var(--gray); color: #1f5a35; font-size: 12px; padding: .8rem 1.8rem; margin-left: 0; }
+.cform .subscribe button { background: var(--gray); color: var(--orange); border: 0; width: 56px; font-size: 12px; }
+.cform .subscribe .row { padding-right: 0; }
+.cform hr { border: 0; border-top: 4px solid var(--gray); margin: 1.4rem 0; }
+.cform h2 { font-size: 28px; font-weight: 300; color: var(--gray); margin: 0 0 .6rem; }
+.inq { display: grid; grid-template-columns: 1fr 1fr 1.7fr; gap: .2rem 1rem; font-size: 12px; color: #222; }
+.inq label { display: flex; flex-direction: column; gap: .15rem; }
+.inq .full { grid-column: 1 / -1; }
+.inq input, .inq textarea { border: 1px solid #2a1a7a; padding: .5rem; font: inherit; font-size: 14px; background: #fff; border-radius: 0; }
+.inq button { grid-column: 3; background: var(--gray); color: var(--orange); border: 1px solid var(--link); padding: .6rem; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; margin: .4rem 0 1.5rem; }
+.mail { background: var(--gray); }
+.mail p { max-width: 900px; margin: 0 auto; padding: .7rem 1.25rem; color: var(--orange); font-size: 26px; font-weight: 300; }
+.getting { padding-top: 1.4rem; padding-bottom: 2.5rem; }
+.getting h2 { font-size: 28px; font-weight: 300; color: var(--gray); margin-bottom: 1.6rem; }
+.getting p { font-size: 14px; color: #3a1c00; margin: 0; }
+
+/* ==========================================================================
+   MEDIA QUERIES (התאמה למובייל)
+   ========================================================================== */
+@media (max-width: 560px) {
+    .about { flex-direction: column-reverse; text-align: left; gap: 1rem; }
+    .about img { width: 160px; }
+    .cols, .projects ul { grid-template-columns: 1fr; }
+    .cols article { min-height: 0; }
+    .card:nth-child(n) { aspect-ratio: auto; padding-bottom: 1.4rem; }
+    .members ul { gap: 2rem .5rem; }
+    .social p, .mail p { font-size: 19px; }
+    .top nav { gap: 1rem; justify-content: center; padding: 0 15px; flex-wrap: wrap; }
+}
+
+@media (max-width: 480px) {
+    .members ul { grid-template-columns: repeat(3, 1fr); padding: 1.5rem .3rem 0; }
+    .members li { padding: 0 .3rem; }
+    .members h3 { font-size: 12.5px; } 
+    .members p { font-size: 10.5px; } 
+    .projects ul { grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+    .card { padding: .5rem .3rem; }
+    .card h3 { font-size: 12px; letter-spacing: .08em; }
+    .projects h1 { font-size: 30px; }
+    .cols { grid-template-columns: 1fr; }
+    .events { padding: 0 1.4rem; }
+}
+
+@media (max-width: 420px) {
+    .inq { grid-template-columns: 1fr; }
+    .inq button { grid-column: 1; }
+}
+
+/* שונות */
+.evwrap2 a { color: inherit; text-decoration: underline; }
+.evloc span { text-align: center; line-height: 1.4; }
+.evloc { justify-content: flex-start; }
+.evname.plain { text-decoration: none; font-weight: 700; font-size: 22px; }
+
+/* ==========================================================================
+   CONFERENCE PAGE
+   ========================================================================== */
+.conftitle { background: var(--orange); padding: 1.2rem 0; }
+.conftitle h1 { font-size: 32px; font-weight: 700; color: var(--gray); line-height: 1.3; }
+.confinfo { background: var(--gray); padding: 1rem 1.5rem 1.6rem; color: var(--orange); font-size: 14px; font-weight: 700; line-height: 1.7; }
+.confinfo dl { margin: 0; max-width: 1000px; margin: 0 auto; }
+.confinfo p { margin: 0; }
+.confinfo b { display: inline-block; min-width: 3.6rem; }
+.confinfo .loc b { min-width: 0; }
+.confinfo .live { margin-top: 1.4rem; }
+.confinfo .live b { min-width: 0; }
+.confinfo p > span:not(.ind) { margin-left: 1.4rem; }
+.confinfo .ind { display: block; margin-left: 4.4rem; }
+.confkey { background: var(--orange); text-align: center; padding: 1rem 1.5rem 0; }
+.confkey h2 { font-size: 22px; font-weight: 700; color: var(--gray); margin-bottom: 1.6rem; }
+.confkey img { width: 170px; height: 170px; border-radius: 50%; object-fit: cover; }
+.confkey h3 { font-size: 18px; font-weight: 700; color: var(--gray); margin: 1.1rem 0 2rem; }
+.confkey p { margin: 0 auto; max-width: 420px; font-size: 14px; color: #2b2b2b; }
+.confkey hr { border: 0; border-top: 5px solid var(--gray); max-width: 460px; margin: 2.2rem auto 0; }
+.confprog { background: var(--orange); }
+.confprog h2 { max-width: 460px; margin: 0 auto; padding: 1rem 0; font-size: 20px; font-weight: 700; color: var(--gray); }
+.progwrap { background: #fff; padding: 1.2rem 1.5rem 3rem; }
+.prow { display: flex; gap: .8rem; max-width: 760px; margin: 0 auto 1.7rem; font-size: 12px; line-height: 1.6; color: var(--gray); }
+.pt { flex: 0 0 7rem; text-align: right; }
+.pd { flex: 1; }
+.pd b { display: block; font-weight: 700; }
+.pd .n { font-weight: 400; }
+.pi { display: block; margin-top: .1rem; }
+
+@media (max-width: 560px) {
+    .conftitle h1 { font-size: 24px; }
+    .prow { flex-direction: column; gap: 0; }
+    .pt { text-align: left; flex: none; }
+}
+
+.evtitle h1.mid { text-align: center; font-weight: 600; font-size: 24px; }
+.hubinfo { align-self: center; }
+.hublogo { display: block; margin-top: .4rem; box-shadow: 0 3px 8px rgba(0,0,0,.35); max-width: 100%; height: auto; }
+.hubtext p { margin: 0 0 1.4rem; color: #222; }
+.hubtext a { text-decoration: underline; }
+.evtitle h1 b { font-weight: 700; }
+.keytwo { display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap; }
+.keytwo figure { margin: 0; width: 200px; }
+.keytwo img { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; }
+.keytwo h3 { font-size: 15px; font-weight: 700; color: var(--gray); margin: .9rem 0 .4rem; }
+.keytwo p { font-size: 11px; line-height: 1.5; margin: 0; color: #2b2b2b; }
+.zoomln { max-width: 460px; margin: -.4rem auto 0; padding-bottom: 1rem; font-size: 12px; color: var(--orange); color: #7a4a00; }
