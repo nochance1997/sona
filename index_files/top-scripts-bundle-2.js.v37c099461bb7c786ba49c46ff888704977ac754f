@@ -1,8 +1,0 @@
-document.addEventListener('DOMContentLoaded', (event) => {
-    window.bindCommonScript();
-});
-document.addEventListener('DOMContentLoaded', async (event) => {
-    if (window.bindCommonScriptAwaiter)
-        await window.bindCommonScriptAwaiter;
-    window.bindCallFunctions();
-});
