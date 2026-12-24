@@ -1,0 +1,274 @@
+var GDPRPlugin = (function () {
+    if (!window.GDPRConfig)
+        return;
+
+    const expirationDate = new Date();
+    expirationDate.setFullYear(expirationDate.getFullYear() + 1);
+    const expirationDateString = expirationDate.toUTCString();
+
+    function getCookie(name) {
+        const match = document.cookie.match(new RegExp('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)'));
+        return match ? match.pop() : null;
+    }
+
+    function updateCookieModal() {
+        let currentGroup = getCookie('gdprPluginGroup');
+        if (currentGroup === null)
+            currentGroup = window.GDPRConfig.default_group;
+        else
+            currentGroup = 'group_' + currentGroup;
+
+        var groupSelectorElement = document.querySelector(".ct-ultimate-gdpr-cookie-modal-slider-item." + currentGroup) ?? document.querySelector(".ct-ultimate-gdpr-cookie-modal-slider-item");
+        if (groupSelectorElement)
+            groupSelectorElement.click();
+    }
+
+    function destroyPlugin() {
+        const modal = document.getElementById('ct-ultimate-gdpr-cookie-modal');
+        const popup = document.getElementById('ct-ultimate-gdpr-cookie-popup');
+        const settingsButton = document.getElementById('ct-ultimate-gdpr-cookie-open');
+
+        if (modal) modal.remove();
+        if (popup) popup.remove();
+        if (settingsButton) settingsButton.remove();
+        delete document.cookie;
+    }
+
+    function saveSettings() {
+        const selectedGroupElement = document.querySelector('.ct-ultimate-gdpr-cookie-modal-slider-item--active');
+        const selectedGroupName = Array.from(selectedGroupElement.classList).find(cls => cls.startsWith('group_'));
+        setCookieGroup(selectedGroupName);
+    }
+
+    function setCookieGroup(selectedGroupName) {
+        const selectedGroupKey = selectedGroupName.split('_')[1];
+        let isGroupReached = false;
+        Object.keys(window.GDPRConfig.cookies_groups).forEach(groupName => {
+            document.cookie = `${groupName}=${!isGroupReached}; path=/; expires=${expirationDateString}`;
+            if (groupName === selectedGroupName)
+                isGroupReached = true;
+        });
+        document.cookie = `gdprPluginGroup=${selectedGroupKey}; path=/; expires=${expirationDateString}`;
+        document.cookie = `cookiesAccepted=true; path=/; expires=${expirationDateString}`;
+        destroyPlugin();
+        initPlugin();
+    }
+
+    function acceptCookies() {
+        setCookieGroup(Object.keys(window.GDPRConfig.cookies_groups).pop());
+    }
+
+    function updateModalHtml() {
+        const modalContainer = document.querySelector('.ct-ultimate-gdpr-cookie-modal-content');
+        const closeModalButton = document.getElementById('ct-ultimate-gdpr-cookie-modal-close');
+        const topBodyContent = modalContainer.querySelector('.top-content');
+
+        topBodyContent.classList.add("content-block");
+        modalContainer.classList.add("popup--main");
+
+        const popupTop = document.createElement('div');
+        popupTop.className = 'popup__top';
+
+        const title = document.createElement('span');
+        title.className = 'title title--bold title--sub title--dark';
+        title.textContent = window.GDPRConfig.modal_top_title;
+
+        closeModalButton.classList.add('popup__close')
+        closeModalButton.innerHTML = `
+            <svg width="22" height="22" viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20.5994 1.39941L1.39941 20.5994M1.39941 1.39941L20.5994 20.5994" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+        `;
+
+        popupTop.appendChild(title);
+        popupTop.appendChild(closeModalButton);
+
+        modalContainer.insertBefore(popupTop, modalContainer.firstChild);
+
+        const modalTopContent = topBodyContent.firstChild;
+
+        if (window.GDPRConfig.modal_internal_title) {
+
+            // Change from <h2> to <span> or <div>
+            const modalInternalTitle = document.createElement('span');
+            modalInternalTitle.className = 'title title--bold title--sub title--dark';
+            modalInternalTitle.textContent = window.GDPRConfig.modal_internal_title;
+            topBodyContent.insertBefore(modalInternalTitle, modalTopContent);
+        }
+
+
+    }
+
+    function afterPluginInit() {
+        const gearButton = document.getElementById('ct-ultimate-gdpr-cookie-open');
+        gearButton?.addEventListener('click', () => {
+            setTimeout(updateCookieModal, 50);
+        });
+
+        const closeModalButton = document.getElementById('ct-ultimate-gdpr-cookie-modal-close');
+        closeModalButton?.addEventListener('click', updateCookieModal);
+        setTimeout(() => {
+            const acceptButton = document.getElementById('ct-ultimate-gdpr-cookie-accept');
+            if (acceptButton) {
+                // Remove any existing click listeners by cloning and replacing the element
+                const newAcceptButton = acceptButton.cloneNode(true);
+                acceptButton.parentNode.replaceChild(newAcceptButton, acceptButton);
+                // Add new custom click handler
+                newAcceptButton.addEventListener('click', acceptCookies);
+            }
+
+            const saveButton = document.querySelector('.ct-ultimate-gdpr-cookie-modal-btn.save');
+            // Remove any existing click listeners by cloning and replacing the element
+            const newSaveButton = Object.assign(document.createElement('a'), { className: "button button--default button--default-hover save-button", innerHTML: `<span class="button__text">${window.GDPRConfig.save_btn}</span>` });
+            saveButton.parentNode.replaceChild(newSaveButton, saveButton);
+            // Add new custom click handler
+            newSaveButton.addEventListener('click', saveSettings);
+        }, 100);
+        updateModalHtml();
+    }
+
+    function beforePluginInit() {
+        //make popup working without page refresh
+        if (getCookie("cookiesAccepted") !== "true" || getCookie("gdprPlugin") !== "true") {
+            document.cookie = `gdprPlugin=true; path=/; expires=${expirationDateString}`;
+            document.cookie = `gdprPluginGroup=${window.GDPRConfig.default_group.split('_')[1]}; path=/; expires=${expirationDateString}`;
+            let isDefaultGroupReached = false;
+            Object.keys(window.GDPRConfig.cookies_groups).forEach(groupName => {
+                document.cookie = `${groupName}=${!isDefaultGroupReached}; path=/; expires=${expirationDateString}`;
+                if (groupName === window.GDPRConfig.default_group)
+                    isDefaultGroupReached = true;
+            });
+            window.GDPRConfig.always_show = true;
+            window.GDPRConfig.gear_display = false;
+        }
+        else {
+            window.GDPRConfig.gear_display = true;
+            window.GDPRConfig.always_show = false;
+        }
+    }
+
+    function initCookiePopup() {
+        const container = document.querySelector('.ct-container.ct-ultimate-gdpr-cookie-popup-bottomPanel');
+
+        if (!container)
+            return;
+
+        const icon = container.querySelector('.ct-skin-light-icon');
+        const title = container.querySelector('.ct-header-popup');
+        const content = document.getElementById('ct-ultimate-gdpr-cookie-content');
+        const acceptButton = document.getElementById('ct-ultimate-gdpr-cookie-accept');
+        const readMoreLink = document.getElementById('ct-ultimate-gdpr-cookie-read-more');
+        const settingsButton = document.getElementById('ct-ultimate-gdpr-cookie-change-settings');
+
+        if (GDPRConfig.popup_icon) {
+            var image = icon.querySelector('img');
+            image.src = GDPRConfig.popup_icon;
+        }
+        else {
+            icon.style.display = 'none';
+        }
+
+        const contentContainer = document.createElement('div');
+        contentContainer.classList.add('content-container');
+
+        const contentTextContainer = document.createElement('div');
+        contentTextContainer.classList.add('content-text-container');
+
+        const buttonsContainer = document.createElement('div');
+        buttonsContainer.classList.add('buttons');
+
+        contentContainer.appendChild(icon);
+        contentTextContainer.appendChild(title);
+        contentTextContainer.appendChild(content);
+        contentContainer.appendChild(contentTextContainer);
+
+        buttonsContainer.appendChild(acceptButton);
+
+        if (GDPRConfig.read_more_link) {
+            buttonsContainer.appendChild(readMoreLink);
+        }
+        else {
+            readMoreLink.remove();
+        }
+        buttonsContainer.appendChild(settingsButton);
+
+        container.appendChild(contentContainer);
+        container.appendChild(buttonsContainer);
+
+        settingsButton.addEventListener('click', () => {
+            setTimeout(updateCookieModal, 50);
+        });
+    }
+
+    function initPlugin() {
+        const options = {
+            popup_style: {
+                position: 'bottom-panel', // bottom-left, bottom-right, bottom-panel, top-left, top-right, top-panel
+                distance: '20px', // distance betwen popup and window border
+                box_style: 'classic', // classic, modern  
+                box_shape: 'rounded', // rounded, squared
+                background_color: '#fff584', // color in hex
+                text_color: '#542d04', // color in hex
+                button_shape: 'rounded', // squared, rounded
+                button_color: '#e1e1e1', // color in hex
+                button_size: 'normal', // normal, large
+                box_skin: 'skin-light-theme', // skin-default-theme, skin-dark-theme, skin-light-theme
+                gear_icon_position: 'bottom-left', // top-left, top-center, top-right, center-left, center-right, bottom-left, bottom-center, bottom-right
+                gear_icon_color: '#f90', //color in hex
+            },
+            popup_options: {
+                gear_display: true, // true, false when true displays icon with cookie settings
+                popup_title: 'Cookies Information', // title for popup
+                popup_text: 'To make this site work properly, we sometimes place small data files called cookies on your device. Most big websites do this too.', // text for popup
+                accept_button_text: 'Accept', // string, text for accept button
+                reject_button_text: 'Reject', // string, text for reject button
+                read_button_text: '', // string, text for read more button
+                read_more_link: '', // string, link to the Read More page
+                advenced_button_text: 'Change Settings', // string, text for advenced button
+                grouped_popup: true, // true, false, when true cookies are grouped
+                default_group: 'group_2', // string: name, select group that will be selected by default
+                content_before_slider: '<h2>Privacy settings</h2><div class="ct-ultimate-gdpr-cookie-modal-desc"><p>Decide which cookies you want to allow.</p><p>You can change these settings at any time. However, this can result in some functions no longer being available. For information on deleting the cookies, please consult your browser’s help function.</p> <span>Learn more about the cookies we use.</span></div><h3>With the slider, you can enable or disable different types of cookies:</h3>',
+                // string: this content will be displayed before cookies slider, html tags alowed
+                accepted_text: 'This website will:',
+                declined_text: "This website won't:",
+                save_btn: 'Save & Close', // string, text for modal close btn
+                prevent_cookies_on_document_write: true, // prevent cookies on document write when there is no agreement for cookies
+                cookies_expire_time: 365, // set number of days, you can use 0 for session only or 'unlimited'
+                cookies_path: '/', // sets custom path use / for global, '/your_path' for custom path or 'current' for current path
+                reset_link_selector: '.ct-uGdpr-reset',
+                first_party_cookies_whitelist: [],
+                third_party_cookies_whitelist: [],
+                cookies_groups_design: 'skin-1', // skin-1, skin-2, skin-3
+                assets_path: 'assets', // absolute path to directory with assets
+                cookie_popup_close_color: '#fff',
+                close_popup_text: '', // Close popup text (If empty, button X(close) will display. If not, it will display the text)
+                cookies_groups_on_reject: [],
+                cookies_groups: { },
+            },
+            age_popup_options: {
+                disable_popup: true, // true/false, when true popup will be disabled and hidden on the website
+            },
+            forms: {
+                prevent_forms_send: false, // true, false, when enabled forms get checkbox with info that need to be checked for form send
+            },
+            configure_mode: {
+                on: false,
+                parametr: '?configure-cookies',
+                dependencies: ['/GDPR-package/ct-ultimate-gdpr.min.css', 'https://use.fontawesome.com/releases/v6.4.2/css/all.css'],
+                debug: true, // bool: true false, debug mode on/off (showing all 3rd party cookies urls, blockes urls names of all local cookies and names of blocked local cookies )
+            }
+        };
+        beforePluginInit();
+        options.popup_options = Object.assign({}, options.popup_options, GDPRConfig);
+        ct_$('html').ultimateGDPR(options);
+        afterPluginInit();
+        initCookiePopup();
+    }
+
+    return {
+        initPlugin,
+        updateCookieModal
+    }
+})();
+
+GDPRPlugin.initPlugin();
